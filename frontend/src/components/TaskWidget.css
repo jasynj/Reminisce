@@ -1,0 +1,183 @@
+/* ============================================
+   Task Widget - Theme-aware (Dark/Light)
+   ============================================ */
+
+.task-widget {
+  background: var(--bg-tertiary, #2a2a32);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.task-widget.loading,
+.task-widget.error {
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color, #3a3a42);
+}
+
+.widget-header span[role="img"] {
+  font-size: 18px;
+}
+
+.widget-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #f5f5f7);
+  flex: 1;
+  margin: 0;
+}
+
+.widget-header .sync-indicator {
+  font-size: 14px;
+  color: var(--accent-blue, #4a9eff);
+}
+
+.reminder-count {
+  background: var(--accent-blue, #4a9eff);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 20px 8px;
+}
+
+.empty-state .empty-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.empty-state .empty-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary, #a0a0a8);
+  margin-bottom: 6px;
+}
+
+.empty-state .empty-subtitle {
+  font-size: 12px;
+  color: var(--text-muted, #6b6b75);
+  line-height: 1.5;
+}
+
+/* Reminder List */
+.reminder-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reminder-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color, #3a3a42);
+  transition: all 0.2s ease;
+}
+
+.reminder-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.reminder-item:first-child {
+  padding-top: 0;
+}
+
+.reminder-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-blue, #4a9eff);
+  min-width: 65px;
+  padding: 4px 8px;
+  background: rgba(74, 158, 255, 0.1);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.reminder-task {
+  font-size: 13px;
+  color: var(--text-primary, #f5f5f7);
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* New Reminder Animation */
+.reminder-item.new-reminder {
+  background: rgba(74, 158, 255, 0.05);
+  margin: 0 -8px;
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 8px;
+  animation: new-pulse 2s ease-in-out infinite;
+}
+
+.reminder-item.new-reminder .reminder-time {
+  background: var(--accent-blue, #4a9eff);
+  color: white;
+}
+
+@keyframes new-pulse {
+  0%, 100% {
+    background: rgba(74, 158, 255, 0.05);
+  }
+  50% {
+    background: rgba(74, 158, 255, 0.12);
+  }
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border-color, #3a3a42);
+  border-top-color: var(--accent-blue, #4a9eff);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 12px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.task-widget.loading p,
+.task-widget.error p {
+  font-size: 13px;
+  color: var(--text-muted, #6b6b75);
+  margin: 0;
+}
+
+.task-widget.error p {
+  color: #ef4444;
+}
+
+/* Hover Effects */
+.reminder-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+  margin: 0 -8px;
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 8px;
+}
+
+.reminder-item.new-reminder:hover {
+  background: rgba(74, 158, 255, 0.15);
+}
