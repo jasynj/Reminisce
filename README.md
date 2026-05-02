@@ -5,6 +5,8 @@
 🎥 **Demo:** [Watch on YouTube](https://youtu.be/la-CrAMkCAg)
 
 <img width="1512" height="829" alt="Screenshot 2026-05-02 at 6 24 50 AM" src="https://github.com/user-attachments/assets/328abf51-4c59-4c2b-89c7-922797755a83" />
+
+---
 Original Repo: [Link](https://github.com/ReminisceHackathon/Reminisce)
 
 ## Team & Hackathon
