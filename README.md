@@ -5,7 +5,7 @@
 🎥 **Demo:** [Watch on YouTube](https://youtu.be/la-CrAMkCAg)
 
 <img width="1512" height="829" alt="Screenshot 2026-05-02 at 6 24 50 AM" src="https://github.com/user-attachments/assets/328abf51-4c59-4c2b-89c7-922797755a83" />
-
+Original Repo: [Link](https://github.com/ReminisceHackathon/Reminisce)
 
 ## Team & Hackathon
 
@@ -39,18 +39,19 @@ User speaks → ElevenLabs transcription → FastAPI receives request → Pineco
 Traditional memory aids (notes, apps, calendars) require fine motor control and consistent typing — exactly what early-stage memory loss makes difficult. Reminisce prioritizes natural voice interaction so users can stay independent longer.
 
 ## Local Development
-
-\`\`\`bash
-# Backend
+### Backend
+``` 
 cd backend
 pip install -r requirements.txt
 uvicorn main:app --reload
+```
 
-# Frontend
+### Frontend
+```
 cd frontend
 npm install
 npm run dev
-\`\`\`
+```
 
 Required environment variables:
 - `GEMINI_API_KEY`
