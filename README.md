@@ -1,34 +1,58 @@
-# 🧠 Reminisce: The AI Memory Companion
-> **Winner of the AI Partner Catalyst Hackathon! (Hopefully!)** 
+# Reminisce
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tech Stack](https://img.shields.io/badge/Stack-FastAPI%20%7C%20React%20%7C%20Gemini%202.0-blue)](https://google.com)
-[![Powered By](https://img.shields.io/badge/Audio-ElevenLabs-orange)](https://elevenlabs.io)
+> Voice-first AI memory companion for seniors with early-stage memory loss. Talk to it like a friend — it remembers what matters.
 
-**Reminisce** is a voice-first companion designed to restore independence for seniors with early-stage memory loss. It uses **Google Gemini 2.0 Flash** for reasoning and **ElevenLabs** for an empathetic, human-like voice interface.
+🎥 **Demo:** [Watch on YouTube](https://youtu.be/la-CrAMkCAg)
 
-## 🎥 Demo Video
-[![Watch the Demo](https://img.youtube.com/vi/la-CrAMkCAg/0.jpg)](https://www.youtube.com/watch?v=la-CrAMkCAg)
+<img width="1512" height="829" alt="Screenshot 2026-05-02 at 6 24 50 AM" src="https://github.com/user-attachments/assets/328abf51-4c59-4c2b-89c7-922797755a83" />
 
-## ✨ Key Features
-- **🗣️ Zero-UI Voice Interface:** Completely hands-free interaction using Google STT and ElevenLabs.
-- **🧠 Long-Term Memory (RAG):** Uses **Vertex AI** and **Pinecone** to remember family details (e.g., "Grandson Tommy likes apple pie").
-- **⏰ Proactive Reminders:** "Cheat" Widget instantly visualizes tasks as they are spoken.
-- **👴 Accessibility First:** Custom high-contrast UI and engineered audio profiles for elderly hearing.
 
-## 🏗️ Architecture
-**FastAPI (Backend)** receives voice input → Transcribes via **Google Cloud** → Reasons via **Gemini 2.0 Flash** → Retrieves Context from **Pinecone** → Speaks via **ElevenLabs**.
+## Team & Hackathon
 
-## 🚀 How to Run
-1. Clone the repo
-2. `pip install -r requirements.txt`
-3. Add your `.env` keys (Google Cloud, ElevenLabs, Pinecone)
-4. `uvicorn main:app --reload`
+Built at the **AI Partner Catalyst Hackathon 2025** by:
+- **Chimdinma Jason** — Backend Lead (FastAPI architecture, RAG pipeline)
+- **Epaphras** — AI Integration
+- **Eniola** — Frontend Lead
 
-## 🏆 Hackathon Tracks
-- **Google Cloud:** Utilized Gemini 2.0 Flash & Vertex AI embeddings.
-- **ElevenLabs:** Implemented "Voice Design" for a custom elderly persona.
-- **Social Good:** Addressing the loneliness epidemic in senior care.
+## My Role — Backend Lead
 
----
-*Made with ❤️ by Epaphras, Eniola, and Jason.*
+I designed and built the backend architecture and RAG pipeline:
+- Architected the FastAPI backend to handle concurrent voice requests with real-time LLM context injection
+- Designed and implemented the Retrieval-Augmented Generation pipeline using Pinecone vector storage
+- Integrated the custom ElevenLabs voice for low-latency speech response
+- Built the persistent long-term memory system that recalls user details and daily tasks
+
+## Tech Stack
+
+- **Backend:** FastAPI (Python)
+- **AI/LLM:** Gemini 2.0 Flash
+- **Vector DB:** Pinecone (for RAG memory storage)
+- **Voice:** ElevenLabs (custom voice synthesis)
+- **Frontend:** React
+
+## Architecture
+
+User speaks → ElevenLabs transcription → FastAPI receives request → Pinecone retrieves relevant memory context → Gemini generates response with full context → ElevenLabs synthesizes voice reply → Streamed back to user.
+
+## Why This Matters
+
+Traditional memory aids (notes, apps, calendars) require fine motor control and consistent typing — exactly what early-stage memory loss makes difficult. Reminisce prioritizes natural voice interaction so users can stay independent longer.
+
+## Local Development
+
+\`\`\`bash
+# Backend
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
+
+# Frontend
+cd frontend
+npm install
+npm run dev
+\`\`\`
+
+Required environment variables:
+- `GEMINI_API_KEY`
+- `PINECONE_API_KEY`
+- `ELEVENLABS_API_KEY`
